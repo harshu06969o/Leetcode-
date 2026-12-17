@@ -1,10 +1,25 @@
 class Solution {
 public:
-    bool canFinish(int numCourses, vector<vector<int>>& arr) {
+    void bfs( int node , vector<bool>&vis, vector<int>adj[]){
+        queue<int> pq;
+        pq.push(node);
+        while(!pq.empty()){
+            int n = pq.front();
+            pq.pop();
+            for(auto it: adj[n]){
+                if(!vis[it]){
+                    vis[it]=true;
+                    pq.push(it);
+                }
+            }
+        }
+    }
+    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
         vector<int>adj[numCourses];
-         for( int i =0;i<arr.size();i++){
-            adj[arr[i][1]].push_back( arr[i][0]);
-         }
+        for( auto it: prerequisites){
+            adj[it[1]].push_back(it[0]);
+
+        }
          queue<int>q;
          vector<int>indegree(numCourses,0);
          for( int i =0;i<numCourses;i++){
@@ -28,9 +43,5 @@ public:
 
          }
           return toposort.size()==numCourses;
-
-
-
-        
     }
 };
