@@ -1,48 +1,48 @@
 class Solution {
 public:
     int orangesRotting(vector<vector<int>>& grid) {
-         int  ans =0;
-          queue<pair<int,int>>pq;
-           int n =  grid.size();
-           int m = grid[0].size();
-            int fresh =0;
-           for( int i =0;i<n;i++){
-            for( int j =0;j<m;j++){
-                if( grid[i][j]==2) pq.push({i,j});
-                 if( grid[i][j]==1 ) fresh++; 
+         int rows = grid.size();
+         int cols = grid[0].size();
+         queue<pair<int,int>> rotten;
+         vector<vector<int>>vis(rows,vector<int>(cols,0));
+         int fresh =0;
+         int minutes =0;
+         for( int r =0;r< rows;r++){
+            for( int c =0; c<cols;c++){
+                if( grid[r][c]==2) rotten.push({r,c});
+                else if( grid[r][c]==1) fresh++;
+            }
+
+         }
+         int drow[]={-1,0,1,0};
+         int dcol[]= {0,1,0,-1};
+
+         while(!rotten.empty()){
+            int sz = rotten.size();
+            bool infected = false;
+            for( int s =0;s<sz;s++){
+                auto[row,col]=rotten.front();
+                rotten.pop();
+               for( int i =0;i<4;i++){
+                  int nrow = row+drow[i];
+                  int ncol = col+ dcol[i];
+                  if( nrow>=0 && nrow<rows && ncol>=0 && ncol<cols && grid[nrow][ncol]==1 && !vis[nrow][ncol]){
+                    vis[nrow][ncol]=1;
+                    rotten.push({nrow,ncol});
+                    fresh--;
+                    infected = true;
+                  }
+               }
+
+
 
             }
-           }
-           vector<vector<int>>vis( n, vector<int>(m,0));
-            int drow[]= {-1,0,1,0};
-            int dcol[]= { 0,1,0,-1};
-           while(!pq.empty()){
-             int sz = pq.size();
-             bool dingu = false;
-              for( int  i =0;i<sz;i++){
-                auto[row,col]= pq.front();
-                pq.pop();
-                 vis[row][col]= 1;
-                 
-                for( int i =0;i<4;i++){
-                    int nrow = row+drow[i];
-                    int ncol = col + dcol[i];
-                    if( nrow>=0 && nrow<n && ncol>=0 && ncol<m && !vis[nrow][ncol] && grid[nrow][ncol]==1){
-                        grid[nrow][ncol]=2;
-                        fresh--;
-                        pq.push({nrow,ncol});
-                        dingu= true;
-                        
+              if(infected) minutes++;
+         }
+         if(fresh) return -1;
+         return minutes;
+         
 
-                    }
-
-                }
-
-              }
-               if( dingu) ans++;
-           }
-            if( fresh==0 ) return ans;
-             else return -1;
         
     }
 };
