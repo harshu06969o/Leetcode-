@@ -1,10 +1,10 @@
 SELECT s.user_id,
        ROUND(
-           COALESCE(
-               1.0 * COUNT(*) FILTER (
-                   WHERE c.action = 'confirmed'
-               ) / NULLIF(COUNT(c.user_id), 0),
-               0
+           AVG(
+               CASE
+                   WHEN c.action = 'confirmed' THEN 1
+                   ELSE 0
+               END
            ), 2
        ) AS confirmation_rate
 FROM Signups s
