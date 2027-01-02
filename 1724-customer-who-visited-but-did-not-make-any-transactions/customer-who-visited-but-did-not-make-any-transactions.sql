@@ -1,14 +1,9 @@
-SELECT 
-  customer_id, 
-  COUNT(visit_id) AS count_no_trans 
-FROM 
-  Visits 
-WHERE 
-  visit_id NOT IN (
-    SELECT 
-      visit_id 
-    FROM 
-      Transactions
-  ) 
-GROUP BY 
-  customer_id
+-- Write your PostgreSQL query statement below
+SELECT v.customer_id, count( v.visit_id) as count_no_trans
+FROM Visits v
+LEFT JOIN Transactions t
+on v.visit_id = t. visit_id
+
+Where t.transaction_id is null
+GROUP BY v.customer_id;
+
