@@ -4,6 +4,6 @@ FROM Visits v
 LEFT JOIN Transactions t
 on v.visit_id = t. visit_id
 
-Where t.transaction_id is null
+Where t.visit_id is null
 GROUP BY v.customer_id;
 
