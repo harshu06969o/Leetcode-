@@ -1,10 +1,6 @@
 -- Write your PostgreSQL query statement below
-SELECT em.name, bo.bonus
-FROM Employee em
-LEFT JOIN Bonus bo
-on em.empId= bo.empId
-Where bo.bonus <1000
-OR em.empId NOT IN (
-    SELECT empId
-    from Bonus
-);
+SELECT e.name, b.bonus
+FROM Employee e
+LEFT JOIN Bonus b
+on e.empId = b. empId
+WHERE bonus < 1000 OR bonus iS NULL;
