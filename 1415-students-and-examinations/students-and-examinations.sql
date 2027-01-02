@@ -1,13 +1,10 @@
-SELECT st.student_id,
-       st.student_name,
-       su.subject_name,
-       COUNT(ex.student_id) AS attended_exams
+-- Write your PostgreSQL query statement below
+SELECT st.student_id, st.student_name, su.subject_name, COUNT(ex.student_id) AS attended_exams
 FROM Students st
-CROSS JOIN Subjects su
-LEFT JOIN Examinations ex
-    ON st.student_id = ex.student_id
-    AND su.subject_name = ex.subject_name
-GROUP BY st.student_id,
-         st.student_name,
-         su.subject_name
-ORDER BY st.student_id, su.subject_name;
+CROSS JOIN Subjects su 
+Left JOIN Examinations ex
+ON st.student_id = ex.student_id and su.subject_name = ex.subject_name
+GROUP BY st.student_id, st.student_name,su.subject_name
+ORDER BY student_id ASC, subject_name ASC;
+
+
